@@ -1,0 +1,22 @@
+{
+  "name": "Amoya Database",
+  "version": "1.0.0",
+  "description": "Profils maison : Movies/Cartoons VF & VO, Animes VO. Scoring Dictionarry en dépendance.",
+  "arr_types": [
+    "radarr",
+    "sonarr"
+  ],
+  "dependencies": {
+    "https://github.com/Dictionarry-Hub/database": "2.0.0"
+  },
+  "authors": [
+    {
+      "name": "Arnaud"
+    }
+  ],
+  "license": "MIT",
+  "repository": "https://git.mtl.amoya.fr/arnaud/pcd-amoya",
+  "profilarr": {
+    "minimum_version": "2.3.0"
+  }
+}
