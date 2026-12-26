@@ -8,7 +8,7 @@
   ],
   "dependencies": {
     "https://github.com/Dictionarry-Hub/schema": "1.1.0",
-    "https://github.com/Dictionarry-Hub/database": "2.0.0"
+    "https://github.com/Dictionarry-Hub/database": "stable"
   },
   "authors": [
     {
