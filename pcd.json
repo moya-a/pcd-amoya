@@ -1,14 +1,13 @@
 {
   "name": "Amoya Database",
   "version": "1.0.0",
-  "description": "Profils maison : Movies/Cartoons VF & VO, Animes VO. Scoring Dictionarry en dépendance.",
+  "description": "Profils maison (Movies/Cartoons VF & VO, Animes VO) + base Dictionarry 2.0.0 (custom formats et scoring) — 26/12/2026",
   "arr_types": [
     "radarr",
     "sonarr"
   ],
   "dependencies": {
-    "https://github.com/Dictionarry-Hub/schema": "1.1.0",
-    "https://github.com/Dictionarry-Hub/database": "stable"
+    "https://github.com/Dictionarry-Hub/schema": "1.1.0"
   },
   "authors": [
     {
