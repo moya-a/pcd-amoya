@@ -1,0 +1,12 @@
+-- Plancher de qualité 720p sur les 4 profils Radarr : sort du groupe '2160p Balanced' tout ce qui
+-- est sous 720p (480p/576p/DVD/SDTV) ou en HDTV, et redéclare ces qualités désactivées.
+-- (migration incrémentale : 500 reste l'import initial)
+DELETE FROM quality_group_members WHERE quality_profile_name IN ('Movies VF', 'Movies VO', 'Cartoons VF', 'Cartoons VO') AND quality_group_name = '2160p Balanced' AND quality_name IN ('SDTV', 'HDTV-720p', 'HDTV-1080p', 'DVD', 'WEBDL-480p', 'Bluray-480p', 'Bluray-576p');
+DELETE FROM quality_profile_qualities WHERE quality_profile_name IN ('Movies VF', 'Movies VO', 'Cartoons VF', 'Cartoons VO') AND quality_name IN ('SDTV', 'HDTV-720p', 'HDTV-1080p', 'DVD', 'WEBDL-480p', 'Bluray-480p', 'Bluray-576p');
+INSERT INTO quality_profile_qualities (quality_profile_name, quality_name, position, enabled, upgrade_until) SELECT name, 'SDTV', 17, 0, 0 FROM quality_profiles WHERE name IN ('Movies VF', 'Movies VO', 'Cartoons VF', 'Cartoons VO');
+INSERT INTO quality_profile_qualities (quality_profile_name, quality_name, position, enabled, upgrade_until) SELECT name, 'HDTV-720p', 18, 0, 0 FROM quality_profiles WHERE name IN ('Movies VF', 'Movies VO', 'Cartoons VF', 'Cartoons VO');
+INSERT INTO quality_profile_qualities (quality_profile_name, quality_name, position, enabled, upgrade_until) SELECT name, 'HDTV-1080p', 19, 0, 0 FROM quality_profiles WHERE name IN ('Movies VF', 'Movies VO', 'Cartoons VF', 'Cartoons VO');
+INSERT INTO quality_profile_qualities (quality_profile_name, quality_name, position, enabled, upgrade_until) SELECT name, 'DVD', 20, 0, 0 FROM quality_profiles WHERE name IN ('Movies VF', 'Movies VO', 'Cartoons VF', 'Cartoons VO');
+INSERT INTO quality_profile_qualities (quality_profile_name, quality_name, position, enabled, upgrade_until) SELECT name, 'WEBDL-480p', 21, 0, 0 FROM quality_profiles WHERE name IN ('Movies VF', 'Movies VO', 'Cartoons VF', 'Cartoons VO');
+INSERT INTO quality_profile_qualities (quality_profile_name, quality_name, position, enabled, upgrade_until) SELECT name, 'Bluray-480p', 22, 0, 0 FROM quality_profiles WHERE name IN ('Movies VF', 'Movies VO', 'Cartoons VF', 'Cartoons VO');
+INSERT INTO quality_profile_qualities (quality_profile_name, quality_name, position, enabled, upgrade_until) SELECT name, 'Bluray-576p', 23, 0, 0 FROM quality_profiles WHERE name IN ('Movies VF', 'Movies VO', 'Cartoons VF', 'Cartoons VO');
